@@ -36,9 +36,7 @@ st.sidebar.markdown("""
 - **English**
 - **Tamil** (தமிழ்)
 - **Sinhala** (සිංහල)
-- **Tanglish** (Tamil in Latin script)
-- **Sinhlish** (Sinhala in Latin script)
-""")
+- )
 
 # Tabs
 tab1, tab2 = st.tabs(
