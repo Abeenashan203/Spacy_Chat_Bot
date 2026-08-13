@@ -8,12 +8,12 @@ from nlp_engine import (
 
 # Page setup
 st.set_page_config(
-    page_title="Multilingual NLP App",
+    page_title="Miss.Doona",
     page_icon="🌐",
     layout="wide",
 )
 
-st.title("🌐 Multilingual NLP & Chat Assistant")
+st.title("🌐 Chat Assistant")
 st.caption(
     "Analyze tokens & entities with spaCy | Chat & translate across "
     "Tamil, Sinhala, Tanglish, Sinhlish, and English."
@@ -31,9 +31,9 @@ api_key = st.sidebar.text_input(
 st.sidebar.markdown("---")
 
 st.sidebar.markdown("""
-- **English**
-- **தமிழ்**
-- **සිංහල** """)
+- **CHEMISTRY**
+- **COMBINED MATHEMATICS**
+- **PHYSICS** """)
 
 # Tabs
 tab1, tab2 = st.tabs(
