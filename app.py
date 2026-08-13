@@ -35,8 +35,7 @@ st.sidebar.subheader("Supported Languages")
 st.sidebar.markdown("""
 - **English**
 - **Tamil** (தமிழ்)
-- **Sinhala** (සිංහල)
-- )
+- **Sinhala** (සිංහල))
 
 # Tabs
 tab1, tab2 = st.tabs(
