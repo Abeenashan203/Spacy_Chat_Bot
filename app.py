@@ -1,151 +1,191 @@
 import streamlit as st
 import pandas as pd
+
 from nlp_engine import (
     load_spacy_models,
     process_spacy_analysis,
-    generate_multilingual_response,
-)
-
-# Page setup
-st.set_page_config(
-    page_title="Miss.Doona",
-    page_icon="🌐",
-    layout="wide",
-)
-
-st.title("🌐 Chat Assistant")
-st.caption(
-    "Analyze tokens & entities with spaCy | Chat & translate across "
-    "Tamil, Sinhala, Tanglish, Sinhlish, and English."
-)
-
-# Sidebar
-st.sidebar.title("⚙️ Settings & API")
-
-api_key = st.sidebar.text_input(
-    "Gemini API Key",
-    type="password",
-    help="Get a key from Google AI Studio.",
-)
-
-st.sidebar.markdown("---")
-
-st.sidebar.markdown("""
-- **CHEMISTRY**
-- **COMBINED MATHEMATICS**
-- **PHYSICS** """)
-
-# Tabs
-tab1, tab2 = st.tabs(
-    ["💬 Multilingual Chat & Reply", "🔍 spaCy Text Analyzer"]
+    generate_student_response,
 )
 
 
 # ============================================================
-# TAB 1: MULTILINGUAL CHAT
+# PAGE CONFIGURATION
+# ============================================================
+
+st.set_page_config(
+    page_title="Student LMS Chatbot",
+    page_icon="🎓",
+    layout="wide",
+)
+
+
+# ============================================================
+# HEADER
+# ============================================================
+
+st.title("🎓 Student LMS Chat Assistant")
+
+st.caption(
+    "Ask questions about assignments, courses, exams, "
+    "lectures, LMS usage, and other basic student services."
+)
+
+
+# ============================================================
+# SIDEBAR
+# ============================================================
+
+st.sidebar.title("⚙️ Chatbot Settings")
+
+st.sidebar.markdown("---")
+
+st.sidebar.subheader("Supported Languages")
+
+st.sidebar.markdown("""
+- 🇬🇧 **English**
+- 🇱🇰 **Tamil**
+- 🇱🇰 **Sinhala**
+- 🔤 **Tanglish**
+- 🔤 **Sinhlish**
+""")
+
+st.sidebar.markdown("---")
+
+st.sidebar.info(
+    "This chatbot currently works without an external AI API. "
+    "It uses a built-in student FAQ knowledge base."
+)
+
+
+# ============================================================
+# TABS
+# ============================================================
+
+tab1, tab2 = st.tabs(
+    [
+        "💬 Student Chatbot",
+        "🔍 spaCy Text Analyzer",
+    ]
+)
+
+
+# ============================================================
+# TAB 1 - STUDENT CHATBOT
 # ============================================================
 
 with tab1:
 
-    st.subheader("Multilingual Assistant")
+    st.subheader("🤖 Student Assistant")
 
-    col1, col2 = st.columns([3, 1])
+    st.write(
+        "Ask me a basic question about your LMS, courses, "
+        "assignments, exams, lecturers, or student services."
+    )
 
-    with col1:
+    # Language selection
+    target_lang = st.selectbox(
+        "Response Language:",
+        [
+            "English",
+            "Tamil (தமிழ்)",
+            "Sinhala (සිංහල)",
+            "Tanglish",
+            "Sinhlish",
+        ],
+    )
 
-        user_input = st.text_area(
-            "Enter text in English, Tamil, Sinhala, Tanglish, or Sinhlish:",
-            placeholder=(
-                "E.g., 'Eppadi irukkinga?' or "
-                "'Kohomada oyata?' or 'வணக்கம்'"
-            ),
-            height=120,
-        )
+    # User input
+    user_input = st.text_area(
+        "Ask your question:",
+        placeholder=(
+            "Examples:\n"
+            "• How do I submit my assignment?\n"
+            "• When is my exam?\n"
+            "• How can I contact my lecturer?\n"
+            "• Assignment eka submit karanne kohomada?\n"
+            "• Assignment submit பண்ணுவது எப்படி?"
+        ),
+        height=140,
+    )
 
-    with col2:
+    # Generate button
+    generate_button = st.button(
+        "💬 Ask Chatbot",
+        type="primary",
+        use_container_width=True,
+    )
 
-        target_lang = st.selectbox(
-            "Reply Language/Script:",
-            [
-                "Tanglish",
-                "Sinhlish",
-                "Tamil (தமிழ்)",
-                "Sinhala (සිංහල)",
-                "English",
-            ],
-        )
-
-        submit_btn = st.button(
-            "Generate Reply",
-            type="primary",
-            use_container_width=True,
-        )
-
-    if submit_btn:
+    if generate_button:
 
         if not user_input.strip():
 
-            st.warning("Please enter some text.")
-
-        elif not api_key.strip():
-
             st.warning(
-                "Please enter your Gemini API key in the sidebar."
+                "Please enter a question first."
             )
 
         else:
 
             with st.spinner(
-                "Understanding intent & generating response..."
+                "Understanding your question..."
             ):
 
                 try:
 
-                    reply = generate_multilingual_response(
+                    response = generate_student_response(
                         user_input,
                         target_lang,
-                        api_key,
                     )
 
-                    st.markdown("### 🤖 Response:")
-                    st.info(reply)
+                    st.markdown("### 🤖 Chatbot Response")
+
+                    st.success(response)
 
                 except Exception as exc:
 
                     st.error(
-                        f"Gemini request failed: {exc}"
+                        f"Unable to generate response: {exc}"
                     )
 
 
 # ============================================================
-# TAB 2: SPACY TEXT ANALYZER
+# TAB 2 - SPACY ANALYZER
 # ============================================================
 
 with tab2:
 
-    st.subheader("spaCy Token & Entity Extraction")
+    st.subheader(
+        "🔍 spaCy Token & Entity Analyzer"
+    )
 
     analyzer_text = st.text_area(
-        "Input text for linguistic extraction:",
-        value=user_input if user_input else "",
-        height=100,
+        "Enter text for linguistic analysis:",
+        height=120,
+        placeholder=(
+            "Example: The University LMS assignment "
+            "is due on Friday."
+        ),
     )
 
     model_choice = st.radio(
         "Select spaCy Model:",
         [
-            "Multilingual (xx_ent_wiki_sm)",
             "English (en_core_web_sm)",
+            "Multilingual (xx_ent_wiki_sm)",
         ],
         horizontal=True,
     )
 
-    if st.button("Analyze with spaCy"):
+    analyze_button = st.button(
+        "🔍 Analyze Text",
+        use_container_width=True,
+    )
+
+    if analyze_button:
 
         if not analyzer_text.strip():
 
             st.warning(
-                "Please input text to analyze."
+                "Please enter text to analyze."
             )
 
         else:
@@ -156,57 +196,97 @@ with tab2:
                     "Loading spaCy model..."
                 ):
 
-                    nlp_en, nlp_multi = load_spacy_models()
+                    nlp_en, nlp_multi = (
+                        load_spacy_models()
+                    )
 
-                selected_model = (
-                    nlp_multi
-                    if "Multilingual" in model_choice
-                    else nlp_en
+                if "English" in model_choice:
+
+                    selected_model = nlp_en
+
+                else:
+
+                    selected_model = nlp_multi
+
+                tokens, entities = (
+                    process_spacy_analysis(
+                        analyzer_text,
+                        selected_model,
+                    )
                 )
 
-                tokens, entities = process_spacy_analysis(
-                    analyzer_text,
-                    selected_model,
-                )
+                # --------------------------------------------
+                # TOKENS
+                # --------------------------------------------
 
-                col_a, col_b = st.columns(2)
+                col1, col2 = st.columns(2)
 
-                # Tokens
-                with col_a:
+                with col1:
 
                     st.write(
-                        "**Tokens & POS Tags**"
+                        "### 📝 Tokens & POS Tags"
                     )
 
-                    st.dataframe(
-                        pd.DataFrame(tokens),
-                        use_container_width=True,
-                    )
+                    if tokens:
 
-                # Entities
-                with col_b:
-
-                    st.write(
-                        "**Named Entities (NER)**"
-                    )
-
-                    if entities:
+                        token_df = pd.DataFrame(
+                            tokens
+                        )
 
                         st.dataframe(
-                            pd.DataFrame(entities),
+                            token_df,
                             use_container_width=True,
                         )
 
                     else:
 
                         st.info(
-                            "No entities detected in this sample."
+                            "No tokens found."
+                        )
+
+                # --------------------------------------------
+                # ENTITIES
+                # --------------------------------------------
+
+                with col2:
+
+                    st.write(
+                        "### 🏷️ Named Entities"
+                    )
+
+                    if entities:
+
+                        entity_df = pd.DataFrame(
+                            entities
+                        )
+
+                        st.dataframe(
+                            entity_df,
+                            use_container_width=True,
+                        )
+
+                    else:
+
+                        st.info(
+                            "No named entities detected."
                         )
 
             except Exception as exc:
 
                 st.error(
-                    "spaCy model setup failed. "
-                    "Make sure the requirements were installed "
-                    f"successfully. Details: {exc}"
+                    "spaCy analysis failed."
                 )
+
+                st.exception(exc)
+
+
+# ============================================================
+# FOOTER
+# ============================================================
+
+st.markdown("---")
+
+st.caption(
+    "🎓 Student LMS Chat Assistant | "
+    "Built with Streamlit and spaCy"
+)
