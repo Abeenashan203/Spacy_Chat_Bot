@@ -1,4 +1,3 @@
 streamlit>=1.45,<2
 spacy>=3.8.7,<3.9
-google-genai>=1.0,<2
 pandas>=2.2,<3
