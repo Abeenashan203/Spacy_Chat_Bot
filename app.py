@@ -30,12 +30,10 @@ api_key = st.sidebar.text_input(
 
 st.sidebar.markdown("---")
 
-st.sidebar.subheader("Supported Languages")
-
 st.sidebar.markdown("""
 - **English**
-- **Tamil** (தமிழ்)
-- **Sinhala** (සිංහල)""")
+- **தமிழ்**
+- **සිංහල** """)
 
 # Tabs
 tab1, tab2 = st.tabs(
