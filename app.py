@@ -41,15 +41,9 @@ st.sidebar.markdown("---")
 
 st.sidebar.subheader("Supported Languages")
 
-st.sidebar.markdown("""
-- 🇬🇧 **English**
-- 🇱🇰 **Tamil**
-- 🇱🇰 **Sinhala**
-- 🔤 **Tanglish**
-- 🔤 **Sinhlish**
-""")
 
-st.sidebar.markdown("---")
+
+
 
 st.sidebar.info(
     "This chatbot currently works without an external AI API. "
