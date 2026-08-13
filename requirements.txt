@@ -1,8 +1,4 @@
-streamlit>=1.30.0
-spacy>=3.7.0,<3.8.0
-google-genai>=0.1.0
-pandas>=2.0.0
-
-# Direct wheel download URLs for spaCy models
-https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
-https://github.com/explosion/spacy-models/releases/download/xx_ent_wiki_sm-3.7.0/xx_ent_wiki_sm-3.7.0-py3-none-any.whl
+streamlit>=1.45,<2
+spacy>=3.8.7,<3.9
+google-genai>=1.0,<2
+pandas>=2.2,<3
